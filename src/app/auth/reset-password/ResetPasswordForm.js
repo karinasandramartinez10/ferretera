@@ -7,26 +7,13 @@ import {
 import { Grid, IconButton, InputAdornment, TextField } from "@mui/material";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import * as yup from "yup";
+import { ResetPasswordSchema } from "../../../schemas/auth/resetPassword";
 import { runIfFn } from "../../../utils/function";
 
 const defaultFormValues = {
   password: "",
   confirmPassword: "",
 };
-
-const ResetPasswordSchema = yup.object().shape({
-  password: yup
-    .string()
-    .transform((x) => (x === "" ? undefined : x))
-    .min(8, "La contraseña debe tener al menos 8 caracteres")
-    .required("Contraseña requerida"),
-  confirmPassword: yup
-    .string()
-    .transform((x) => (x === "" ? undefined : x))
-    .required("Se requiere confirmar contraseña")
-    .oneOf([yup.ref("password")], "Las contraseñas deben coincidir"),
-});
 
 export function ResetPasswordForm({ onSubmit, children, loading, error }) {
   const [showPassword, setShowPassword] = useState(false);

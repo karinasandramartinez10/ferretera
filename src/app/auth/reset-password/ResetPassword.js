@@ -10,6 +10,10 @@ import { LoadingButton } from "@mui/lab";
 import { resetPassword } from "../../../api/auth";
 import { useSnackbar } from "notistack";
 import { useState } from "react";
+import {
+  getResetPasswordErrorMessage,
+  INVALID_RESET_LINK_MESSAGE,
+} from "../../../utils/resetPasswordError";
 
 export const ResetPassword = () => {
   const [redirectCountdown, setRedirectCountdown] = useState(null);
@@ -24,7 +28,7 @@ export const ResetPassword = () => {
 
   const handleSubmit = async ({ password }) => {
     if (!token) {
-      enqueueSnackbar("El enlace de restablecimiento es inválido o expiró.", {
+      enqueueSnackbar(INVALID_RESET_LINK_MESSAGE, {
         variant: "error",
       });
       return;
@@ -45,7 +49,7 @@ export const ResetPassword = () => {
         router.push("/auth/login");
       }, 5000);
     } catch (error) {
-      enqueueSnackbar("Hubo un error al restablecer tu contraseña. Intenta de nuevo.", {
+      enqueueSnackbar(getResetPasswordErrorMessage(error), {
         variant: "error",
         autoHideDuration: 5000,
         anchorOrigin: {
