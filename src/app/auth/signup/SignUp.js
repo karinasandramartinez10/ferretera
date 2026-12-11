@@ -37,9 +37,9 @@ import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFnsV3";
 import { MuiTelInput } from "mui-tel-input";
 import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
+import { passwordSchema } from "../../../schemas/auth/password";
 
 const phoneRegExp = /^\+\d{9,15}$/; //TODO: add number international validation support
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/;
 
 const defaultFormValues = {
   email: "",
@@ -79,15 +79,7 @@ const SignUp = () => {
         "Para registrarse, debe tener al menos 18 años",
         (value) => differenceInYears(new Date(), new Date(value)) >= 18
       ),
-    password: yup
-      .string()
-      .min(8, "La contraseña debe tener al menos 8 caracteres")
-      .matches(
-        passwordRegex,
-        "La contraseña debe tener al menos una mayúscula, una minúscula y un número"
-      )
-      // .transform((x) => (x === "" ? undefined : x))
-      .required("Contraseña requerida"),
+    password: passwordSchema.required("Contraseña requerida"),
     confirmPassword: yup
       .string()
       .transform((x) => (x === "" ? undefined : x))
