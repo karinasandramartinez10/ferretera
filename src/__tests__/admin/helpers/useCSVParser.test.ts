@@ -1,9 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { renderHook } from "@testing-library/react";
-
-vi.mock("uuid", () => ({
-  v4: vi.fn(() => "test-uuid"),
-}));
 
 import { useCSVParser } from "../../../app/(admin)/admin/add-product/useCSVParser";
 

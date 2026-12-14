@@ -11,7 +11,6 @@ import type { PhotoPreview } from "../../../../types/ui";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useSnackbar } from "notistack";
-import { v4 as uuidv4 } from "uuid";
 import { postProduct } from "../../../../api/admin";
 import { getCategories } from "../../../../api/category";
 import { getSubcategories } from "../../../../api/subcategories";
@@ -80,7 +79,7 @@ const ProductSchema = yup.object().shape({
 
 const initialRows: ProductRow[] = [
   {
-    id: uuidv4(),
+    id: crypto.randomUUID(),
     name: "",
     description: "",
     code: "",

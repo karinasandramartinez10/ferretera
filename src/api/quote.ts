@@ -1,5 +1,4 @@
 import type { AxiosResponse } from "axios";
-import { v4 as uuidv4 } from "uuid";
 import privateApi from "../config/private";
 import type {
   Quote,
@@ -15,7 +14,7 @@ export const createQuote = async (body: Record<string, unknown>): Promise<AxiosR
     const resp = await privateApi.post("/quote", body, {
       headers: {
         "Content-Type": "application/json",
-        "X-Idempotency-Key": uuidv4(),
+        "X-Idempotency-Key": crypto.randomUUID(),
       },
     });
     return resp;
@@ -133,7 +132,7 @@ export const sendQuoteMessage = async (
       {
         headers: {
           "Content-Type": "application/json",
-          "X-Idempotency-Key": uuidv4(),
+          "X-Idempotency-Key": crypto.randomUUID(),
         },
       }
     );

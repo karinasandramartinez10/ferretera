@@ -1,5 +1,3 @@
-import { v4 as uuidv4 } from "uuid";
-
 export const useCSVParser = () => {
   const transformCSVToRows = (csvData, measures = []) => {
     const errors = [];
@@ -21,7 +19,7 @@ export const useCSVParser = () => {
     };
 
     const parsedRows = csvData.map((row, index) => ({
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       name: row["Nombre"] || "",
       code: row["Código"] || "",
       description: row["Descripción"] || "",

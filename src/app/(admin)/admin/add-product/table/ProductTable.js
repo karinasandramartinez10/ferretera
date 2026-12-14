@@ -2,7 +2,6 @@ import React from "react";
 import { Add } from "@mui/icons-material";
 import { Box, Button, Typography } from "@mui/material";
 import { DataGrid, GridRowModes, GridToolbarContainer } from "@mui/x-data-grid";
-import { v4 as uuidv4 } from "uuid";
 import { getAddProductColumns } from "./columns";
 import { isRowValid } from "../helpers";
 import { localeText } from "../../../../../constants/x-datagrid/localeText";
@@ -10,7 +9,7 @@ import { localeText } from "../../../../../constants/x-datagrid/localeText";
 function EditToolbar({ rows, setRows, setRowModesModel }) {
   const handleClick = () => {
     const newName = rows[0]?.name || "";
-    const id = uuidv4();
+    const id = crypto.randomUUID();
     setRows((oldRows) => [
       ...oldRows,
       {
@@ -93,12 +92,7 @@ export const ProductTable = ({
       <DataGrid
         localeText={localeText}
         rows={rows}
-        columns={getAddProductColumns(
-          handleDeleteClick,
-          measures,
-          productModels,
-          setRows
-        )}
+        columns={getAddProductColumns(handleDeleteClick, measures, productModels, setRows)}
         editMode="row"
         rowModesModel={rowModesModel}
         onRowModesModelChange={handleRowModesModelChange}
