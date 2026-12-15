@@ -15,6 +15,7 @@ const QuoteProductCard = ({ product }: QuoteProductCardProps) => (
         publicId={product.Files?.[0]?.publicId}
         alt={product.name}
         fill
+        sizes="(max-width: 600px) 100vw, 320px"
         crop="fill"
         quality="auto:best"
         style={{ objectFit: "contain" }}

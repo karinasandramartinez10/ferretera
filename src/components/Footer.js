@@ -58,7 +58,7 @@ export const Footer = () => {
           <Typography>Escríbenos:</Typography>
           <Typography sx={{ wordBreak: "break-word" }}>
             <Link
-              href="mailto:atencionalcliente@gmail.com" // TODO: cambiar
+              href="mailto:ferreteriatexcoco@gmail.com"
               color="inherit"
               underline="hover"
             >
