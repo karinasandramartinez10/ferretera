@@ -34,12 +34,12 @@ import useResponsive from "../../../hooks/use-responsive";
 import Image from "next/image";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFnsV3";
-import { MuiTelInput } from "mui-tel-input";
+import PhoneInput from "../../../components/inputs/PhoneInput";
 import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { passwordSchema } from "../../../schemas/auth/password";
 
-const phoneRegExp = /^\+\d{9,15}$/; //TODO: add number international validation support
+const phoneRegExp = /^\+52\d{10}$/;
 
 const defaultFormValues = {
   email: "",
@@ -382,14 +382,12 @@ const SignUp = () => {
                       fieldState: { error },
                     }) => {
                       return (
-                        <MuiTelInput
-                          disableFormatting
-                          defaultCountry="MX"
+                        <PhoneInput
                           value={value}
                           onChange={onChange}
                           variant="outlined"
                           fullWidth
-                          name="Teléfono"
+                          label="Teléfono"
                           error={!!error}
                           helperText={error?.message && error.message}
                           InputProps={{
