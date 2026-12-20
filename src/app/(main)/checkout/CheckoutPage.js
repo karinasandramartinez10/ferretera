@@ -24,6 +24,7 @@ const FiscalForm = dynamic(() => import("../../(user)/user/profile/fiscal/Fiscal
   ssr: false,
 });
 import { getDefaultFiscalProfile } from "../../../utils/fiscal";
+import { Loading } from "../../../components/Loading";
 import OrderItemRow from "./OrderItemRow";
 import BillingSelect from "./BillingSelect";
 import MessageSection from "./MessageSection";
@@ -99,7 +100,7 @@ const CheckoutPage = () => {
 
   const isAuthenticated = !!session?.user;
 
-  const { orderItems, removeFromOrder, clearOrder, totalItems } = useOrderContext();
+  const { orderItems, removeFromOrder, clearOrder, totalItems, isOrderReady } = useOrderContext();
 
   const {
     control,
@@ -211,6 +212,12 @@ const CheckoutPage = () => {
     },
     [enqueueSnackbar, router]
   );
+
+  // Until the saved order is read we cannot tell an empty cart from one that
+  // has not loaded yet.
+  if (!isOrderReady) {
+    return <Loading />;
+  }
 
   if (orderItems.length === 0) {
     return (

@@ -64,14 +64,13 @@ export const OrderProvider = ({ children }) => {
     [state.orderItems]
   );
 
-  if (loading) {
-    return;
-  }
-
+  // The saved order only exists in the browser, so it arrives after the first
+  // render; isOrderReady tells consumers when it has been read.
   return (
     <OrderContext.Provider
       value={{
         orderItems: state.orderItems,
+        isOrderReady: !loading,
         addToOrder,
         removeFromOrder,
         updateQuantity,
