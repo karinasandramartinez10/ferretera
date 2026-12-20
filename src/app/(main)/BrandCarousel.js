@@ -95,6 +95,10 @@ const BrandCarousel = ({ brands }) => {
     }
   };
 
+  if (!Array.isArray(brands) || brands.length === 0) {
+    return null;
+  }
+
   return (
     <Box
       sx={{

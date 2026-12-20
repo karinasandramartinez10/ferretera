@@ -2,23 +2,28 @@
 
 import type { Brand } from "../types/catalog";
 
-export async function getBrandsServer(): Promise<Brand[] | { error: string }> {
+export async function getBrandsServer(): Promise<Brand[]> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/v1/brands?size=1000`, {
       cache: "force-cache",
     });
 
     if (!res.ok) {
-      return {
-        error: "Failed to fetch data",
-      };
+      console.error("[getBrandsServer] Non-OK response. Falling back to []", res.status);
+      return [];
     }
 
     const response = await res.json();
-    const brands: Brand[] = response.data.brands ?? [];
+    const brands = response?.data?.brands;
+    if (!Array.isArray(brands)) {
+      console.error("[getBrandsServer] Invalid payload shape. Using []");
+      return [];
+    }
+
     return brands;
   } catch (error) {
-    console.error("error", error);
+    // fetch reports a network failure as "fetch failed"; the reason is in its cause.
+    console.error("[getBrandsServer] Request failed. Using []", error);
     return [];
   }
 }
