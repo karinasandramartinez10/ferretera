@@ -9,7 +9,7 @@ import SearchComponent from "../../components/Search";
 import NotificationsBell from "../../components/NotificationsBell";
 import useResponsive from "../../hooks/use-responsive";
 
-export const MainNavbarDesktop = ({ session }) => {
+export const MainNavbarDesktop = ({ session, isSessionLoading }) => {
   const [anchorEl, setAnchorEl] = useState(null);
 
   const isMobile = useResponsive("down", "sm");
@@ -120,6 +120,7 @@ export const MainNavbarDesktop = ({ session }) => {
             sx={(theme) => ({
               color: theme.palette.grey.light,
             })}
+            disabled={isSessionLoading}
             onClick={handlePopoverOpen}
           >
             <Person />

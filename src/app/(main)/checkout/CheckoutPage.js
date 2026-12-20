@@ -95,9 +95,10 @@ const CheckoutPage = () => {
 
   const router = useRouter();
 
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
 
   const isAuthenticated = !!session?.user;
+  const isSessionLoading = status === "loading";
 
   const { orderItems, removeFromOrder, clearOrder, totalItems } = useOrderContext();
 
@@ -242,7 +243,9 @@ const CheckoutPage = () => {
         />
       ))}
 
-      {isAuthenticated ? (
+      {/* While the session is unknown, showing the login form would be wrong
+          for a customer who is already logged in. */}
+      {isSessionLoading ? null : isAuthenticated ? (
         <>
           <TotalRow totalItems={totalItems} />
           <BillingSelect

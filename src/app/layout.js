@@ -6,7 +6,6 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
 import Providers from "../providers/providers";
 import { SessionProvider } from "next-auth/react";
 import GlobalAuthWatcher from "../components/GlobalAuthWatcher";
-import { auth } from "../auth";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -20,17 +19,19 @@ export const metadata = {
   },
 };
 
-export default async function RootLayout({ children }) {
-  const session = await auth();
+// No auth() here: it reads cookies, which makes every page dynamic (the static
+// product, category and brand pages included) and writes the whole session,
+// access token included, into the HTML of public pages. SessionProvider
+// resolves the session in the browser; the middleware still protects routes.
+export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body className={inter.className}>
         <AppRouterCacheProvider>
-          <SessionProvider
-            session={session}
-            refetchOnWindowFocus={false}
-            refetchInterval={0}
-          >
+          {/* Re-reading the session every 15 minutes and when the tab regains
+              focus is how an open tab finds out that the user logged out in
+              another one. */}
+          <SessionProvider refetchOnWindowFocus refetchInterval={900}>
             <Providers>
               <GlobalAuthWatcher />
               {children}
