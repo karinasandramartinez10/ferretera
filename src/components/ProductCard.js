@@ -9,7 +9,7 @@ import ProductImage from "../app/(main)/product/[id]/ProductImage";
 import { toCapitalizeWords } from "../utils/cases";
 import ProductDesignChip from "./ProductDesignChip";
 
-export const ProductCard = ({ product, onViewMore, showBtns = true }) => {
+export const ProductCard = ({ product, showBtns = true }) => {
   const [quantity] = useState(1);
   const { addToOrder } = useOrderContext();
 
@@ -108,7 +108,7 @@ export const ProductCard = ({ product, onViewMore, showBtns = true }) => {
       </Link>
       {showBtns && (
         <CardActions sx={{ justifyContent: "space-between", flexDirection: "row" }}>
-          <Button variant="outlined" fullWidth onClick={() => onViewMore(product.id)}>
+          <Button variant="outlined" fullWidth component={Link} href={`/product/${product.id}`}>
             Ver más
           </Button>
           <Button variant="contained" color="primary" fullWidth onClick={handleAddToOrder}>

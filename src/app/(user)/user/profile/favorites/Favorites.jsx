@@ -1,7 +1,6 @@
 "use client";
 
 import { Grid } from "@mui/material";
-import { useRouter } from "next/navigation";
 import { ErrorUI } from "../../../../../components/Error";
 import { Loading } from "../../../../../components/Loading";
 import { ProductCard } from "../../../../../components/ProductCard";
@@ -9,12 +8,6 @@ import { useFavorites } from "../../../../../hooks/favorites/useFavorites";
 
 const Favorites = () => {
   const { favorites, error, loading } = useFavorites();
-
-  const router = useRouter();
-
-  const handleProductClick = (id) => {
-    router.push(`/product/${id}`);
-  };
 
   if (error) return <ErrorUI />;
 
@@ -29,7 +22,7 @@ const Favorites = () => {
 
   const favoritesList = favorites.map(({ product }, index) => (
     <Grid item xs={12} sm={8} md={4} lg={3} key={`${product.id}-${index}`}>
-      <ProductCard product={product} onViewMore={handleProductClick} />
+      <ProductCard product={product} />
     </Grid>
   ));
 
