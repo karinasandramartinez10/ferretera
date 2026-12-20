@@ -22,8 +22,7 @@ export const getDefaultUserFiscal = async (options = {}) => {
     });
     return data?.data ?? null;
   } catch (error) {
-    if (error.code === "ERR_CANCELED" || error.response?.status === 404)
-      return null;
+    if (error.code === "ERR_CANCELED" || error.response?.status === 404) return null;
     throw new Error(getApiErrorMessage(error));
   }
 };

@@ -19,7 +19,7 @@ export const createQuote = async (body: Record<string, unknown>): Promise<AxiosR
     });
     return resp;
   } catch (error) {
-    console.error("Error creating quote:", error);
+    console.error("Error creating quote:", getApiErrorMessage(error));
     throw new Error(getApiErrorMessage(error));
   }
 };
@@ -50,7 +50,7 @@ export const fetchQuotes = async (
 
     return data.data;
   } catch (error) {
-    console.error("Error al obtener cotizaciones:", error);
+    console.error("Error al obtener cotizaciones:", getApiErrorMessage(error));
     throw new Error(getApiErrorMessage(error));
   }
 };
@@ -64,7 +64,6 @@ export const fetchQuoteById = async (quoteId: QuoteId): Promise<Quote> => {
     });
     return data.data;
   } catch (error) {
-    console.log(error);
     throw new Error(getApiErrorMessage(error));
   }
 };
@@ -82,7 +81,7 @@ export const updateQuote = async (
 
     return resp;
   } catch (error) {
-    console.error("Error updating quote:", error);
+    console.error("Error updating quote:", getApiErrorMessage(error));
     throw error;
   }
 };
@@ -116,7 +115,7 @@ export const fetchQuoteMessages = async (quoteId: QuoteId): Promise<QuoteMessage
     });
     return data.data;
   } catch (error) {
-    console.error("Error al obtener mensajes:", error);
+    console.error("Error al obtener mensajes:", getApiErrorMessage(error));
     throw new Error(getApiErrorMessage(error));
   }
 };
@@ -138,7 +137,7 @@ export const sendQuoteMessage = async (
     );
     return data.data;
   } catch (error) {
-    console.error("Error sending quote message:", error);
+    console.error("Error sending quote message:", getApiErrorMessage(error));
     throw new Error(getApiErrorMessage(error));
   }
 };
@@ -152,7 +151,7 @@ export const fetchUserQuoteById = async (quoteId: QuoteId): Promise<Quote> => {
     });
     return data.data;
   } catch (error) {
-    console.error("Error al obtener cotización de usuario:", error);
+    console.error("Error al obtener cotización de usuario:", getApiErrorMessage(error));
     throw new Error(getApiErrorMessage(error));
   }
 };

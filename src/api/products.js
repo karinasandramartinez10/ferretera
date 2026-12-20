@@ -1,5 +1,6 @@
 import { api } from "../config";
 import privateApi from "../config/private";
+import { getApiErrorMessage } from "../utils/apiError";
 
 export const getProductsByBrand = async (id, page = 1, size = 10) => {
   try {
@@ -48,7 +49,6 @@ export const getGroupedProducts = async (endpoint, { page = 1, size = 10, id, q 
       },
     };
   } catch (error) {
-    console.log("er", error);
     throw new Error(error.response?.data?.message || `Failed to fetch from ${endpoint}`);
   }
 };
@@ -93,7 +93,7 @@ export const updateProduct = async (id, body) => {
     const data = await privateApi.patch(`/product/${id}`, body);
     return data;
   } catch (error) {
-    console.error("Error updating product:", error);
+    console.error("Error updating product:", getApiErrorMessage(error));
     throw error;
   }
 };
@@ -109,7 +109,7 @@ export const fetchAllProducts = async (page = 1, size = 10) => {
 
     return data.data;
   } catch (error) {
-    console.error("Error al obtener productos:", error);
+    console.error("Error al obtener productos:", getApiErrorMessage(error));
     throw new Error(error.response?.data?.message || "Error desconocido");
   }
 };
@@ -167,7 +167,7 @@ export const getFilteredProducts = async (filters = {}) => {
       totalPages: data.totalPages,
     };
   } catch (error) {
-    console.error("Error fetching filtered products:", error);
+    console.error("Error fetching filtered products:", getApiErrorMessage(error));
     throw new Error(error.response?.data?.message || "Failed to fetch filtered products");
   }
 };
@@ -187,7 +187,7 @@ export const getMenuTree = async () => {
     const { data } = await api.get("/product/menu-tree");
     return data.data;
   } catch (error) {
-    console.error("Error fetching menu tree:", error);
+    console.error("Error fetching menu tree:", getApiErrorMessage(error));
     throw new Error(error.response?.data?.message || "Failed to fetch menu tree");
   }
 };
@@ -222,7 +222,7 @@ export const getFilterOptions = async (currentFilters = {}) => {
 
     return data.data;
   } catch (error) {
-    console.error("Error fetching filter options:", error);
+    console.error("Error fetching filter options:", getApiErrorMessage(error));
     throw new Error(error.response?.data?.message || "Failed to fetch filter options");
   }
 };
