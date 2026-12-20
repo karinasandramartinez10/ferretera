@@ -11,6 +11,7 @@ export default defineConfig({
         if (/\.js$/.test(id) && code.includes("<")) {
           return transformWithEsbuild(code, id + "?ext=.jsx", {
             loader: "jsx",
+            jsx: "automatic",
           });
         }
       },
