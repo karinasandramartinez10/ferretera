@@ -6,7 +6,7 @@ export const queryKeys = {
   menuTree: ["menu-tree"],
   fiscalCatalogs: ["fiscalCatalogs"],
   measures: ["measures"],
-  productModels: (brandId?: string) => ["productModels", brandId ?? "all"],
+  productModels: (brandId?: string) => ["productModels", brandId || "all"],
   productTypesBySubcategory: (subcategoryId: string) => [
     "productTypes",
     "bySubcategory",
