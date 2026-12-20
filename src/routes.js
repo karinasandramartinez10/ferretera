@@ -18,6 +18,7 @@ export const publicRoutes = [
   "/delivery-time", // Tiempos de entrega
   "/search", // Página de búsqueda
   "/all-products", // Todos los productos
+  "/auth/error", // Error de inicio de sesión
 ];
 
 /**
@@ -56,7 +57,6 @@ export const authRoutes = [
   "/auth/signup",
   "/auth/forgot-password",
   "/auth/reset-password",
-  // "/auth/error",
 ];
 
 /**
