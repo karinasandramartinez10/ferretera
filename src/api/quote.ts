@@ -7,7 +7,7 @@ import type {
   OrderHistoryFilters,
   UpdateQuoteStatusVars,
 } from "../types/quote";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError, getApiErrorMessage } from "../utils/apiError";
 
 export const createQuote = async (body: Record<string, unknown>): Promise<AxiosResponse> => {
   try {
@@ -20,7 +20,7 @@ export const createQuote = async (body: Record<string, unknown>): Promise<AxiosR
     return resp;
   } catch (error) {
     console.error("Error creating quote:", getApiErrorMessage(error));
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -51,7 +51,7 @@ export const fetchQuotes = async (
     return data.data;
   } catch (error) {
     console.error("Error al obtener cotizaciones:", getApiErrorMessage(error));
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -64,7 +64,7 @@ export const fetchQuoteById = async (quoteId: QuoteId): Promise<Quote> => {
     });
     return data.data;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -102,7 +102,7 @@ export const fetchOrderHistory = async ({
     const data = await privateApi.get(url);
     return data.data;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -116,7 +116,7 @@ export const fetchQuoteMessages = async (quoteId: QuoteId): Promise<QuoteMessage
     return data.data;
   } catch (error) {
     console.error("Error al obtener mensajes:", getApiErrorMessage(error));
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -138,7 +138,7 @@ export const sendQuoteMessage = async (
     return data.data;
   } catch (error) {
     console.error("Error sending quote message:", getApiErrorMessage(error));
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -152,6 +152,6 @@ export const fetchUserQuoteById = async (quoteId: QuoteId): Promise<Quote> => {
     return data.data;
   } catch (error) {
     console.error("Error al obtener cotización de usuario:", getApiErrorMessage(error));
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };

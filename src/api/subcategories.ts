@@ -1,7 +1,7 @@
 import type { AxiosResponse } from "axios";
 import { api } from "../config";
 import privateApi from "../config/private";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 import type { SubcategoriesParams, SubcategoriesResponse, SubcategoryBody } from "../types/catalog";
 
 export const getSubcategories = async (
@@ -11,7 +11,7 @@ export const getSubcategories = async (
     const { data } = await api.get("/subcategories", { params });
     return data.data;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -20,7 +20,7 @@ export const deleteSubcategory = async (id: string): Promise<AxiosResponse> => {
     const response = await privateApi.delete(`/subcategories/${id}`);
     return response;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -29,7 +29,7 @@ export const createSubcategory = async (body: SubcategoryBody): Promise<AxiosRes
     const resp = await privateApi.post("/subcategories", body);
     return resp;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -41,6 +41,6 @@ export const updateSubcategory = async (
     const resp = await privateApi.put(`/subcategories/${id}`, body);
     return resp;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };

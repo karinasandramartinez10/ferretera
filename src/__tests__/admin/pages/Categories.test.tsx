@@ -2,8 +2,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+const mockEnqueueSnackbar = vi.fn();
+
 vi.mock("notistack", () => ({
-  useSnackbar: () => ({ enqueueSnackbar: vi.fn() }),
+  useSnackbar: () => ({ enqueueSnackbar: (...args: unknown[]) => mockEnqueueSnackbar(...args) }),
 }));
 
 // Mock CrudAdminTable to avoid DataGrid CSS issues in jsdom
@@ -35,6 +37,7 @@ vi.mock("@/actions/revalidate", () => ({
 }));
 
 import Categories from "@/app/(admin)/admin/categories/Categories";
+import { createApiError } from "@/utils/apiError";
 
 const sampleCategories = [
   { id: "c1", name: "herramientas", path: "herramientas" },
@@ -95,8 +98,8 @@ describe("Categories page", () => {
     });
   });
 
-  it("handles 409 conflict on create", async () => {
-    mockCreateCategory.mockRejectedValue({ response: { status: 409 } });
+  it("avisa que la categoría ya existe cuando la API responde 409 al crear", async () => {
+    mockCreateCategory.mockRejectedValue(createApiError({ response: { status: 409, data: {} } }));
 
     render(<Categories />);
     const user = userEvent.setup();
@@ -108,7 +111,9 @@ describe("Categories page", () => {
     await user.click(screen.getByRole("button", { name: "Agregar" }));
 
     await waitFor(() => {
-      expect(mockCreateCategory).toHaveBeenCalled();
+      expect(mockEnqueueSnackbar).toHaveBeenCalledWith("Ya existe una categoría con ese nombre", {
+        variant: "warning",
+      });
     });
   });
 });

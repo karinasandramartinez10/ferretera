@@ -4,7 +4,7 @@ import { useSnackbar } from "notistack";
 import { useCallback, useEffect, useState } from "react";
 import { createCategory, getCategories, updateCategory } from "../../../../api/category";
 import { revalidateCategoryPage } from "../../../../actions/revalidate";
-import { getApiErrorMessage } from "../../../../utils/apiError";
+import { getApiErrorMessage, type ApiError } from "../../../../utils/apiError";
 import ActionModal from "../../../../components/ActionModal";
 import CategoriesTable from "../../../../components/CrudAdminTable";
 import { categoriesColumns } from "./columns";
@@ -74,7 +74,7 @@ const Categories = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una categoría con ese nombre", {
           variant: "warning",
         });
@@ -117,7 +117,7 @@ const Categories = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una categoría con ese nombre", {
           variant: "warning",
         });

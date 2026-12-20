@@ -5,7 +5,7 @@ import { createBrand, getBrands, updateBrand } from "../../../../api/admin/brand
 import BrandModal from "./BrandModal";
 import { useSnackbar } from "notistack";
 import { revalidateBrandPage } from "../../../../actions/revalidate";
-import { getApiErrorMessage } from "../../../../utils/apiError";
+import { getApiErrorMessage, type ApiError } from "../../../../utils/apiError";
 import { toCamelCase, toCapitalizeFirstLetter } from "../../../../utils/cases";
 import CrudAdminTable from "../../../../components/CrudAdminTable";
 import { brandsColumns } from "./columns";
@@ -91,7 +91,7 @@ const Brands = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una marca con ese nombre", {
           variant: "warning",
         });
@@ -138,7 +138,7 @@ const Brands = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una marca con ese nombre", {
           variant: "warning",
         });

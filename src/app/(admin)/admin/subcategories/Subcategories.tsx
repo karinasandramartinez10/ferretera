@@ -9,7 +9,7 @@ import {
   updateSubcategory,
 } from "../../../../api/subcategories";
 import { revalidateSubcategoryPage } from "../../../../actions/revalidate";
-import { getApiErrorMessage } from "../../../../utils/apiError";
+import { getApiErrorMessage, type ApiError } from "../../../../utils/apiError";
 import ActionModal from "../../../../components/ActionModal";
 import { toSlug } from "../../../../utils/cases";
 import SubcategoriesTable from "../../../../components/CrudAdminTable";
@@ -95,7 +95,7 @@ const Subcategories = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una subcategoría con ese nombre", {
           variant: "warning",
         });
@@ -139,7 +139,7 @@ const Subcategories = () => {
       }
     } catch (error) {
       setLoading(false);
-      if ((error as any)?.response?.status === 409) {
+      if ((error as ApiError)?.status === 409) {
         enqueueSnackbar("Ya existe una subcategoría con ese nombre", {
           variant: "warning",
         });

@@ -1,11 +1,12 @@
 import api from "../config/private";
+import { createApiError } from "../utils/apiError";
 
 export const getFavorites = async () => {
   try {
     return await api.get("/favorite");
   } catch (error) {
     console.error(`Error fetching favorites ${error.message}`);
-    throw new Error("Error trying to get favorites");
+    throw createApiError(error);
   }
 };
 

@@ -1,5 +1,5 @@
 import { api } from "../config";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 
 export const getProductModels = async (brandId) => {
   try {
@@ -8,6 +8,6 @@ export const getProductModels = async (brandId) => {
     });
     return data;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };

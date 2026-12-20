@@ -1,5 +1,5 @@
 import privateApi from "../config/private";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 
 // List all fiscal profiles for current user
 export const getUserFiscals = async (options = {}) => {
@@ -10,7 +10,7 @@ export const getUserFiscals = async (options = {}) => {
     return Array.isArray(data?.data) ? data.data : [];
   } catch (error) {
     if (error.code === "ERR_CANCELED") return [];
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -23,7 +23,7 @@ export const getDefaultUserFiscal = async (options = {}) => {
     return data?.data ?? null;
   } catch (error) {
     if (error.code === "ERR_CANCELED" || error.response?.status === 404) return null;
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -33,7 +33,7 @@ export const createUserFiscal = async (payload) => {
     const { data } = await privateApi.post("/user-fiscals", payload);
     return data?.data ?? null;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -43,7 +43,7 @@ export const updateUserFiscal = async (id, payload) => {
     const { data } = await privateApi.put(`/user-fiscals/${id}`, payload);
     return data?.data ?? null;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -53,7 +53,7 @@ export const setDefaultUserFiscal = async (id) => {
     const { data } = await privateApi.put(`/user-fiscals/${id}/default`);
     return data?.data ?? true;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -63,7 +63,7 @@ export const deleteUserFiscal = async (id) => {
     const { data } = await privateApi.delete(`/user-fiscals/${id}`);
     return data?.data ?? true;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 

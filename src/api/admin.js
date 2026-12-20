@@ -1,12 +1,12 @@
 import privateApi from "../config/private";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 
 export const postProduct = async (formData) => {
   try {
     const resp = await privateApi.post("/product", formData);
     return resp;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
