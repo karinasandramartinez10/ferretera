@@ -21,7 +21,7 @@ export default function useMegaMenuData(enabled = false, serverCategories = []) 
   // Fetch del árbol completo en una sola llamada
   const { data: tree = [], isLoading: loadingTree } = useQuery({
     queryKey: queryKeys.menuTree,
-    queryFn: getMenuTree,
+    queryFn: () => getMenuTree(),
     enabled,
     staleTime: staleTimes.STATIC,
     gcTime: gcTimes.LONG,
@@ -88,9 +88,7 @@ export default function useMegaMenuData(enabled = false, serverCategories = []) 
     : [];
 
   // Tipos de la subcategoría activa
-  const activeTypes = activeSubcategoryId
-    ? typesBySubcategory[activeSubcategoryId] || []
-    : [];
+  const activeTypes = activeSubcategoryId ? typesBySubcategory[activeSubcategoryId] || [] : [];
 
   const selectCategory = (categoryId) => {
     setActiveCategoryId(categoryId);
