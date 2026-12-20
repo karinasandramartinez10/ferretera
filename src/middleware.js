@@ -92,6 +92,9 @@ export default async function middleware(req) {
   return NextResponse.next();
 }
 
+// The general pattern skips any path ending in ".something" so static files
+// are not slowed down. No static files live under /admin or /user, so those
+// two areas always go through the middleware, dot or no dot.
 export const config = {
-  matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
+  matcher: ["/admin/:path*", "/user/:path*", "/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
 };
