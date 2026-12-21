@@ -1,7 +1,6 @@
 import { ArrowBackIos, ArrowForwardIos } from "@mui/icons-material";
 import { Box, Button, Grid, Typography } from "@mui/material";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Slider from "react-slick";
 import { ProductCard } from "../../components/ProductCard";
@@ -83,28 +82,15 @@ const Products = ({ products }) => {
   const handleBeforeChange = () => setDragging(true);
   const handleAfterChange = () => setDragging(false);
 
-  const router = useRouter();
-
-  const handleProductClick = (id) => {
-    router.push(`/product/${id}`);
-  };
-
   return (
     <Grid item xs={12} mt={2}>
       <Typography component="h1" variant="h1">
         Productos
       </Typography>
-      <Slider
-        {...settings(handleBeforeChange, handleAfterChange, products.length)}
-      >
+      <Slider {...settings(handleBeforeChange, handleAfterChange, products.length)}>
         {products.map((product, i) => (
           <Box key={`${product.id} - ${i}`} mt={1} mb={2} pr={2}>
-            <ProductCard
-              key={product.id}
-              product={product}
-              onViewMore={handleProductClick}
-              priority
-            />
+            <ProductCard key={product.id} product={product} priority />
           </Box>
         ))}
       </Slider>

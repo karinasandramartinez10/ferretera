@@ -11,10 +11,7 @@ const defaultFormValues = {
 };
 
 const ForgotPasswordSchema = yup.object().shape({
-  email: yup
-    .string()
-    .email("Email no es válido")
-    .required("Email es obligatorio"),
+  email: yup.string().email("Email no es válido").required("Email es obligatorio"),
 });
 
 export const ForgotPasswordForm = ({ onSubmit, children, loading, error }) => {
@@ -35,7 +32,7 @@ export const ForgotPasswordForm = ({ onSubmit, children, loading, error }) => {
   });
 
   return (
-    <Grid component="form" onSubmit={handleSubmit(onSubmit)} mt={4}>
+    <Grid component="form" noValidate onSubmit={handleSubmit(onSubmit)} mt={4}>
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <Controller
@@ -47,6 +44,7 @@ export const ForgotPasswordForm = ({ onSubmit, children, loading, error }) => {
                 error={invalid}
                 helperText={error?.message && error.message}
                 label="Correo electrónico"
+                type="email"
                 variant="outlined"
                 InputProps={{
                   endAdornment: (

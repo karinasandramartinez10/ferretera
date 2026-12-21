@@ -1,6 +1,6 @@
 import privateApi from "../../config/private";
 import type { CreateLogEntryPayload, QuoteId, StatusLogEntry } from "../../types/quote";
-import { getApiErrorMessage } from "../../utils/apiError";
+import { createApiError } from "../../utils/apiError";
 
 export const postStatusLogForQuote = async (
   quoteId: QuoteId,
@@ -19,7 +19,6 @@ export const fetchStatusLogsForQuote = async (quoteId: QuoteId): Promise<StatusL
     const { data } = await privateApi.get(`/quote/${quoteId}/logs`);
     return data.data;
   } catch (error) {
-    console.log(error);
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };

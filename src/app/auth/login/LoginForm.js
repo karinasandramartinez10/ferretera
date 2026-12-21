@@ -1,14 +1,10 @@
-"use client"
+"use client";
 
 import { useState } from "react";
 import { Grid, IconButton, InputAdornment, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  AlternateEmailOutlined,
-  Visibility,
-  VisibilityOff,
-} from "@mui/icons-material";
+import { AlternateEmailOutlined, Visibility, VisibilityOff } from "@mui/icons-material";
 import { LoginSchema } from "../../../schemas/auth/login";
 import { runIfFn } from "../../../utils/function";
 
@@ -33,7 +29,7 @@ const LoginForm = ({ onSubmit, loading, error, children }) => {
   });
 
   return (
-    <Grid component="form" onSubmit={handleSubmit(onSubmit)}>
+    <Grid component="form" noValidate onSubmit={handleSubmit(onSubmit)}>
       <Grid container spacing={2}>
         <Grid item xs={12}>
           <Controller
@@ -46,6 +42,7 @@ const LoginForm = ({ onSubmit, loading, error, children }) => {
                 error={invalid}
                 helperText={error?.message && error.message}
                 label="Correo electrónico"
+                type="email"
                 variant="outlined"
                 InputProps={{
                   endAdornment: (
@@ -107,4 +104,4 @@ const LoginForm = ({ onSubmit, loading, error, children }) => {
   );
 };
 
-export default LoginForm
+export default LoginForm;

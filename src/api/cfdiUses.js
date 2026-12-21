@@ -1,5 +1,5 @@
 import { api } from "../config";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 
 export const getCfdiUses = async (options = {}) => {
   try {
@@ -7,7 +7,7 @@ export const getCfdiUses = async (options = {}) => {
     return Array.isArray(data?.data) ? data.data : data;
   } catch (error) {
     if (error.code === "ERR_CANCELED") return [];
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 export default getCfdiUses;

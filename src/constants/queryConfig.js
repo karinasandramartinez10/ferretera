@@ -19,3 +19,11 @@ export const gcTimes = {
   LONG: minutes(30),
   SHORT: minutes(10),
 };
+
+// Retrying a rate-limited or unauthorized request only adds to the pile of
+// requests that caused it.
+export const shouldRetryQuery = (failureCount, error) => {
+  const status = error?.status ?? error?.response?.status;
+  if (status === 429 || status === 401) return false;
+  return failureCount < 2;
+};

@@ -64,6 +64,16 @@ describe("queryKeys factory functions", () => {
     });
   });
 
+  describe("productModels", () => {
+    it("usa la marca cuando viene", () => {
+      expect(queryKeys.productModels("7")).toEqual(["productModels", "7"]);
+    });
+
+    it.each([undefined, ""])("usa 'all' cuando la marca es %j", (brandId) => {
+      expect(queryKeys.productModels(brandId)).toEqual(["productModels", "all"]);
+    });
+  });
+
   describe("static keys", () => {
     it("has correct static keys", () => {
       expect(queryKeys.menuTree).toEqual(["menu-tree"]);

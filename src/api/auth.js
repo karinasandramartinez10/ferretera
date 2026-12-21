@@ -1,12 +1,11 @@
 import { api } from "../config";
-import { getApiErrorMessage } from "../utils/apiError";
+import { createApiError } from "../utils/apiError";
 
 export const registerUser = async (body) => {
   try {
     await api.post("/auth/signup", body);
     return null;
   } catch (error) {
-    console.log(error);
     return error;
     // if (axios.isAxiosError(error)) return error
     // return {
@@ -25,7 +24,7 @@ export const forgotPassword = async (body) => {
     });
     return resp;
   } catch (error) {
-    throw new Error(getApiErrorMessage(error));
+    throw createApiError(error);
   }
 };
 
@@ -42,7 +41,7 @@ export const resetPassword = async (body) => {
     if (msg === "jwt expired") {
       throw new Error("Expiró el token");
     } else {
-      throw new Error(getApiErrorMessage(error));
+      throw createApiError(error);
     }
   }
 };
