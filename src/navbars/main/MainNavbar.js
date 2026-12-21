@@ -20,7 +20,7 @@ const SearchInput = dynamic(() => import("../../components/Search"), {
   ssr: false,
 });
 
-const MainNavbarMobile = ({ session }) => {
+const MainNavbarMobile = ({ session, isSessionLoading }) => {
   const [openNavbar, setOpenNavbar] = useState(false);
   const isAuthenticated = !!session?.user;
   const isAdmin =
@@ -70,6 +70,7 @@ const MainNavbarMobile = ({ session }) => {
         <IconButton
           edge="start"
           aria-label="menu"
+          disabled={isSessionLoading}
           onClick={toggleDrawer(true)}
           sx={(theme) => ({
             color: theme.palette.grey.light,
@@ -93,13 +94,16 @@ const MainNavbarMobile = ({ session }) => {
 };
 
 export const MainNavbar = ({ ToolbarProps }) => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+  // The account menus show login options or account options. While the session
+  // is unknown they stay closed, so a logged-in customer is never offered to log in.
+  const isSessionLoading = status === "loading";
 
   return (
     <AppBar sx={{ justifyContent: "center" }}>
       <Toolbar sx={ToolbarProps}>
-        <MainNavbarDesktop session={session} />
-        <MainNavbarMobile session={session} />
+        <MainNavbarDesktop session={session} isSessionLoading={isSessionLoading} />
+        <MainNavbarMobile session={session} isSessionLoading={isSessionLoading} />
       </Toolbar>
     </AppBar>
   );
