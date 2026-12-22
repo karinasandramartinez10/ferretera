@@ -1,9 +1,9 @@
 import { Typography } from "@mui/material";
 import { getProductById, getPopularProductIdsServer } from "../../../../actions/product";
-import { revalidateTimes } from "../../../../constants/revalidation";
 import ProductPage from "./ProductPage";
 
-export const revalidate = revalidateTimes.DEFAULT;
+// Static until an admin edit calls revalidatePath (src/actions/revalidate.ts).
+export const revalidate = false;
 
 export async function generateStaticParams() {
   if (process.env.VERCEL_ENV === "preview") return [];
@@ -15,11 +15,12 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }) {
-  const product = await getProductById(params.id);
+  const { id } = await params;
+  const product = await getProductById(id);
 
   if (!product) {
     return <Typography>No se encontró el producto</Typography>;
   }
 
-  return <ProductPage key={params.id} product={product} />;
+  return <ProductPage key={id} product={product} />;
 }

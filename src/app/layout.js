@@ -2,7 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import Providers from "../providers/providers";
 import { SessionProvider } from "next-auth/react";
 import GlobalAuthWatcher from "../components/GlobalAuthWatcher";
@@ -22,7 +22,7 @@ export const metadata = {
 // No auth() here: it reads cookies, which makes every page dynamic (the static
 // product, category and brand pages included) and writes the whole session,
 // access token included, into the HTML of public pages. SessionProvider
-// resolves the session in the browser; the middleware still protects routes.
+// resolves the session in the browser; the proxy still protects routes.
 export default function RootLayout({ children }) {
   return (
     <html lang="es">

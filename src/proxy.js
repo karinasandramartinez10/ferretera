@@ -11,7 +11,7 @@ import {
 } from "./routes";
 import { auth } from "./auth";
 
-export default async function middleware(req) {
+export default async function proxy(req) {
   const { nextUrl } = req;
 
   const session = await auth();
@@ -94,7 +94,7 @@ export default async function middleware(req) {
 
 // The general pattern skips any path ending in ".something" so static files
 // are not slowed down. No static files live under /admin or /user, so those
-// two areas always go through the middleware, dot or no dot.
+// two areas always go through the proxy, dot or no dot.
 export const config = {
   matcher: ["/admin/:path*", "/user/:path*", "/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
 };
