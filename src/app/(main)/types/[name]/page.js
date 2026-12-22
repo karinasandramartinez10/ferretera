@@ -1,8 +1,8 @@
 import { getProductTypeSlugsServer } from "../../../../actions/productTypes";
-import { revalidateTimes } from "../../../../constants/revalidation";
 import TypeProductsPage from "./TypeProductsPage";
 
-export const revalidate = revalidateTimes.DEFAULT;
+// Static until an admin edit calls revalidatePath (src/actions/revalidate.ts).
+export const revalidate = false;
 
 function toSlug(text) {
   return text

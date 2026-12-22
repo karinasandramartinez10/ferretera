@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import middleware from "../../middleware";
+import proxy from "../../proxy";
 import { auth } from "../../auth";
 
 vi.mock("../../auth", () => ({ auth: vi.fn() }));
@@ -8,7 +8,7 @@ const origin = "http://localhost:3000";
 
 const visit = async (path: string, role?: string) => {
   vi.mocked(auth as () => Promise<unknown>).mockResolvedValue(role ? { user: { role } } : null);
-  const response = await middleware({ nextUrl: new URL(path, origin) });
+  const response = await proxy({ nextUrl: new URL(path, origin) });
   const location = response.headers.get("location");
   return {
     passes: response.headers.get("x-middleware-next") === "1",
@@ -16,7 +16,7 @@ const visit = async (path: string, role?: string) => {
   };
 };
 
-describe("middleware", () => {
+describe("proxy", () => {
   beforeEach(() => {
     vi.mocked(auth).mockReset();
   });

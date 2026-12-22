@@ -1,5 +1,4 @@
 import { Button, Stack, Typography } from "@mui/material";
-import Link from "next/link";
 import { getAuthErrorMessage } from "../../../utils/authError";
 
 export const metadata = {
@@ -7,17 +6,20 @@ export const metadata = {
 };
 
 type AuthErrorPageProps = {
-  searchParams?: { error?: string | string[] };
+  searchParams: Promise<{ error?: string | string[] }>;
 };
 
-const AuthErrorPage = ({ searchParams }: AuthErrorPageProps) => {
+const AuthErrorPage = async ({ searchParams }: AuthErrorPageProps) => {
+  const { error } = await searchParams;
   return (
     <Stack component="main" alignItems="center" gap={2} margin={3} textAlign="center">
       <Typography variant="h3" component="h1">
         No pudimos iniciar tu sesión
       </Typography>
-      <Typography variant="body1">{getAuthErrorMessage(searchParams?.error)}</Typography>
-      <Button component={Link} href="/auth/login" variant="contained">
+      <Typography variant="body1">{getAuthErrorMessage(error)}</Typography>
+      {/* A plain href: a server component cannot hand next/link to the client
+          Button as its component. */}
+      <Button href="/auth/login" variant="contained">
         Volver a iniciar sesión
       </Button>
     </Stack>

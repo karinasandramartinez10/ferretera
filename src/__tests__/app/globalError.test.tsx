@@ -32,7 +32,7 @@ describe("pantalla de error global", () => {
 
     const html = renderToStaticMarkup(<GlobalError error={new Error("x")} />);
 
-    expect(html).toMatch(/^<html lang="es"><body>/);
+    expect(html).toMatch(/^<html lang="es"><head><\/head><body>/);
     expect(html).toContain("Algo salió mal. Intenta de nuevo.");
     expect(html).toContain("Recargar");
   });
